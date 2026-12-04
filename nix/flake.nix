@@ -1,7 +1,7 @@
 {
   description = "Email router relay with Cloudflare wrapper and Go relay";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
