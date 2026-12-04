@@ -1,0 +1,16 @@
+/cf-email-relay
+/spool/
+/.direnv/
+/.agent-shell/
+/local/
+
+/worker/.wrangler/
+/worker/node_modules/
+/worker/worker-configuration.d.ts
+/worker/.dev.vars*
+
+/deploy/relay.env
+/deploy/rules.json
+/deploy/secrets/
+*.env
+!/deploy/relay.env.example
