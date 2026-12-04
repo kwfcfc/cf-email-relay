@@ -1,0 +1,35 @@
+#   install -m 0755 cf-email-relay /usr/local/bin/
+#   install -d -m 0700 /etc/cf-email-relay
+#   install -m 0600 relay.env /etc/cf-email-relay/
+#   systemctl enable --now cf-email-relay
+[Unit]
+Description=Cloudflare Queue -> Stalwart inbound mail relay
+After=network-online.target stalwart.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/cf-email-relay run
+EnvironmentFile=/etc/cf-email-relay/relay.env
+# Overridden by RELAY_SPOOL_DIR in relay.env.
+Environment=RELAY_SPOOL_DIR=/var/lib/cf-email-relay
+WorkingDirectory=/var/lib/cf-email-relay
+StateDirectory=cf-email-relay
+StateDirectoryMode=0700
+DynamicUser=yes
+Restart=always
+RestartSec=10s
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

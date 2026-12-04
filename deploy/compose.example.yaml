@@ -1,0 +1,41 @@
+# The relay reaches Stalwart's inbound listener over the private network;
+# neither 25 nor 2525 is published.
+services:
+  cf-email-relay:
+    build: ..
+    restart: unless-stopped
+    env_file: ./relay.env
+    environment:
+      RELAY_SMTP_ADDR: stalwart:2525
+      RELAY_STALWART_URL: http://stalwart:8080
+      RELAY_CF_API_TOKEN_FILE: /run/secrets/cf_api_token
+      RELAY_STALWART_TOKEN_FILE: /run/secrets/stalwart_token
+    secrets: [cf_api_token, stalwart_token]
+    volumes:
+      - relay-spool:/var/lib/cf-email-relay
+    depends_on: [stalwart]
+    networks: [mail]
+
+  stalwart:
+    image: stalwartlabs/stalwart:latest
+    restart: unless-stopped
+    ports:
+      - "443:443"
+      - "993:993"
+      - "465:465"
+    volumes:
+      - stalwart-data:/opt/stalwart
+    networks: [mail]
+
+secrets:
+  cf_api_token:
+    file: ./secrets/cf_api_token
+  stalwart_token:
+    file: ./secrets/stalwart_token
+
+volumes:
+  relay-spool:
+  stalwart-data:
+
+networks:
+  mail:

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "recipients": [
+    "alice@example.com",
+    "postmaster@example.com"
+  ],
+  "domains": {
+    "example.com": { "subaddressing": true },
+    "example.org": { "catch_all": true }
+  },
+  "subaddress_separator": "+",
+  "deny_senders": [
+    "@spam.example",
+    "noisy@newsletter.example"
+  ],
+  "deny_recipients": [
+    "internal-only@example.com"
+  ]
+}
