@@ -138,7 +138,7 @@ Worker 为每封邮件输出一行 JSON 日志（`outcome`、`why`、当日用�
 | Queue 消息保留 24 小时 | — | relay 落盘后立即 ack；心跳超过 `RELAY_STALE_SECONDS=6h` 时 Worker 让发件方稍后重试 |
 
 `HOURLY_MESSAGE_LIMIT=300` 和 `SENDER_HOURLY_LIMIT=60`（按发件域名）防止突发流量一次耗尽当天的额度。
-队列为空时，relay 的轮询间隔从 5 秒逐步退避到 30 秒。
+队列为空时，relay 的轮询间隔从 5 秒逐步退避到 30 秒。实测返回空结果的拉取不计入 Queue 的计费操作。
 
 ## 失败处理
 
