@@ -1,5 +1,7 @@
 # cf-email-relay
 
+**中文** | [English](README.en.md)
+
 让不开放 25 端口的自建 [Stalwart](https://stalw.art) 也能收信。
 
 MX 指向 Cloudflare Email Routing，Email Worker 在 SMTP 会话中决定是否接收，把邮件放进 Cloudflare Queue；
@@ -202,3 +204,9 @@ curl -X POST 'http://127.0.0.1:8787/cdn-cgi/handler/email?from=bob@x.test&to=ali
 - Queues pull consumer：https://developers.cloudflare.com/queues/configuration/pull-consumers/
 - Stalwart NetworkListener：https://stalw.art/docs/ref/object/network-listener/
 - Stalwart SenderAuth：https://stalw.art/docs/ref/object/sender-auth/
+
+## 许可证
+
+[MIT + NO CLAUDE License (`MITNC-1.0`)](https://github.com/the-shop/mitnc)，SPDX 标识为 `LicenseRef-MITNC-1.0`，见 [`LICENSE`](LICENSE)。
+
+注意：这是一个 **source-available**（源代码可用）协议，并非完全符合 OSI 开源定义的协议——它向除 Anthropic, PBC 及其关联方等被排除方以外的所有人授予类 MIT 权限。
